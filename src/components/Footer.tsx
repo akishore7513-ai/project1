@@ -74,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <a
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-[#8E92A4] transition-all hover:border-[#D4AF37]/50 hover:text-[#F3D982]"
               >
@@ -83,7 +83,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <a
                 href={buildWhatsAppUrl('Hi Kishore, I visited your portfolio.')}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="WhatsApp"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-[#8E92A4] transition-all hover:border-[#38BDF8]/50 hover:text-[#38BDF8]"
               >

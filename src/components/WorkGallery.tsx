@@ -139,7 +139,7 @@ export const WorkGallery: React.FC<WorkGalleryProps> = ({ reducedMotion }) => {
                       <a
                         href={project.liveDemoUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-[#C2C6D4] transition-colors hover:border-white/30 hover:text-white"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -151,7 +151,7 @@ export const WorkGallery: React.FC<WorkGalleryProps> = ({ reducedMotion }) => {
                       <a
                         href={project.githubUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-[#C2C6D4] transition-colors hover:border-white/30 hover:text-white"
                       >
                         <Github className="h-3.5 w-3.5" />

@@ -47,13 +47,18 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({ reducedMotion }) => {
   const [webglReady, setWebglReady] = useState<boolean>(false);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [contextLost, setContextLost] = useState<boolean>(false);
+  const canvasCleanupRef = React.useRef<(() => void) | null>(null);
 
   useEffect(() => {
     setWebglReady(isWebGLAvailable());
     const updateDevice = () => setIsMobile(isLowPowerDevice());
     updateDevice();
     window.addEventListener('resize', updateDevice, { passive: true });
-    return () => window.removeEventListener('resize', updateDevice);
+    return () => {
+      window.removeEventListener('resize', updateDevice);
+      canvasCleanupRef.current?.();
+      canvasCleanupRef.current = null;
+    };
   }, []);
 
   if (!webglReady || contextLost) {
@@ -81,6 +86,9 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({ reducedMotion }) => {
               setContextLost(true);
             };
             canvas.addEventListener('webglcontextlost', handleLost, { once: true });
+            canvasCleanupRef.current = () => {
+              canvas.removeEventListener('webglcontextlost', handleLost);
+            };
           }}
         >
           <color attach="background" args={['#07080C']} />

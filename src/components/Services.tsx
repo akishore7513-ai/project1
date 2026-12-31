@@ -132,7 +132,7 @@ export const Services: React.FC<ServicesProps> = ({ reducedMotion }) => {
                   <a
                     href={buildWhatsAppUrl(service.enquiryMessage)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-all ${
                       isGold
                         ? 'border-[#D4AF37]/40 bg-[#D4AF37]/12 text-[#F3D982] hover:bg-[#D4AF37] hover:text-[#07080C]'

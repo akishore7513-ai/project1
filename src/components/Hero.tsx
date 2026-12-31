@@ -176,7 +176,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, reducedMotion }) => {
               <a
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="AK Design Studio on Instagram"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-[#8E92A4] transition-all hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10 hover:text-[#F3D982]"
               >
@@ -185,7 +185,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, reducedMotion }) => {
               <a
                 href={buildWhatsAppUrl('Hi Kishore, I visited your AK Design Studio portfolio and would like to connect.')}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Message on WhatsApp"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-[#8E92A4] transition-all hover:border-[#38BDF8]/50 hover:bg-[#38BDF8]/10 hover:text-[#38BDF8]"
               >

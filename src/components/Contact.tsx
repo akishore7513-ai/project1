@@ -85,6 +85,7 @@ export const Contact: React.FC<ContactProps> = ({ reducedMotion }) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === 'submitting') return;
     if (form.website.trim() !== '') {
       // Honeypot triggered — silently abort spam bot submission
       return;
@@ -207,7 +208,7 @@ export const Contact: React.FC<ContactProps> = ({ reducedMotion }) => {
             <a
               href={buildWhatsAppUrl('Hi Kishore (AK Design Studio), I would like to discuss a project or collaboration.')}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="glass-card flex items-center justify-between gap-4 rounded-3xl p-6"
             >
               <div className="flex items-center gap-3">
@@ -232,7 +233,7 @@ export const Contact: React.FC<ContactProps> = ({ reducedMotion }) => {
             <a
               href={SOCIAL_LINKS.instagram}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="glass-card flex items-center justify-between gap-4 rounded-3xl p-6"
             >
               <div className="flex items-center gap-3">
@@ -259,7 +260,7 @@ export const Contact: React.FC<ContactProps> = ({ reducedMotion }) => {
                 <a
                   href={SOCIAL_LINKS.linkedin}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="glass-card flex items-center gap-3 rounded-2xl p-4"
                 >
                   <Linkedin className="h-4 w-4 text-[#38BDF8]" />
@@ -281,7 +282,7 @@ export const Contact: React.FC<ContactProps> = ({ reducedMotion }) => {
                 <a
                   href={SOCIAL_LINKS.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="glass-card flex items-center gap-3 rounded-2xl p-4"
                 >
                   <Github className="h-4 w-4 text-[#D4AF37]" />
@@ -348,10 +349,12 @@ export const Contact: React.FC<ContactProps> = ({ reducedMotion }) => {
                       if (errors.name) setErrors({ ...errors, name: undefined });
                     }}
                     placeholder="Your full name"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     className="w-full rounded-2xl border border-white/12 bg-black/40 px-4 py-3.5 text-sm text-[#F4F4F6] placeholder-[#6B7085] transition-colors focus:border-[#D4AF37]/60 focus:outline-none"
                   />
                   {errors.name && (
-                    <p className="mt-1.5 text-xs text-amber-400">{errors.name}</p>
+                    <p id="contact-name-error" role="alert" className="mt-1.5 text-xs text-amber-400">{errors.name}</p>
                   )}
                 </div>
 
@@ -372,10 +375,12 @@ export const Contact: React.FC<ContactProps> = ({ reducedMotion }) => {
                       if (errors.email) setErrors({ ...errors, email: undefined });
                     }}
                     placeholder="you@example.com"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     className="w-full rounded-2xl border border-white/12 bg-black/40 px-4 py-3.5 text-sm text-[#F4F4F6] placeholder-[#6B7085] transition-colors focus:border-[#D4AF37]/60 focus:outline-none"
                   />
                   {errors.email && (
-                    <p className="mt-1.5 text-xs text-amber-400">{errors.email}</p>
+                    <p id="contact-email-error" role="alert" className="mt-1.5 text-xs text-amber-400">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -396,12 +401,14 @@ export const Contact: React.FC<ContactProps> = ({ reducedMotion }) => {
                     setForm({ ...form, subject: e.target.value });
                     if (errors.subject) setErrors({ ...errors, subject: undefined });
                   }}
-                  placeholder="Project enquiry, design work, collaboration..."
-                  className="w-full rounded-2xl border border-white/12 bg-black/40 px-4 py-3.5 text-sm text-[#F4F4F6] placeholder-[#6B7085] transition-colors focus:border-[#D4AF37]/60 focus:outline-none"
-                />
-                {errors.subject && (
-                  <p className="mt-1.5 text-xs text-amber-400">{errors.subject}</p>
-                )}
+                    placeholder="Project enquiry, design work, collaboration..."
+                    aria-invalid={Boolean(errors.subject)}
+                    aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
+                    className="w-full rounded-2xl border border-white/12 bg-black/40 px-4 py-3.5 text-sm text-[#F4F4F6] placeholder-[#6B7085] transition-colors focus:border-[#D4AF37]/60 focus:outline-none"
+                  />
+                  {errors.subject && (
+                    <p id="contact-subject-error" role="alert" className="mt-1.5 text-xs text-amber-400">{errors.subject}</p>
+                  )}
               </div>
 
               <div>
@@ -421,10 +428,12 @@ export const Contact: React.FC<ContactProps> = ({ reducedMotion }) => {
                     if (errors.message) setErrors({ ...errors, message: undefined });
                   }}
                   placeholder="Tell me about your idea, timeline, or goals..."
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   className="w-full resize-none rounded-2xl border border-white/12 bg-black/40 px-4 py-3.5 text-sm text-[#F4F4F6] placeholder-[#6B7085] transition-colors focus:border-[#D4AF37]/60 focus:outline-none"
                 />
                 {errors.message && (
-                  <p className="mt-1.5 text-xs text-amber-400">{errors.message}</p>
+                  <p id="contact-message-error" role="alert" className="mt-1.5 text-xs text-amber-400">{errors.message}</p>
                 )}
               </div>
 
@@ -458,7 +467,7 @@ export const Contact: React.FC<ContactProps> = ({ reducedMotion }) => {
                             `Hi Kishore, ${form.subject ? `regarding "${form.subject}": ` : ''}${form.message || 'I would like to connect.'}`
                           )}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#BAE6FD] hover:bg-[#38BDF8]/25"
                         >
                           Send via WhatsApp

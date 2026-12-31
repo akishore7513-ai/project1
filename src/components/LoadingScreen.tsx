@@ -162,9 +162,9 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete, reduce
             <p className="font-mono text-[11px] uppercase tracking-[0.38em] text-[#D4AF37]">
               {SITE_CONFIG.ownerName}
             </p>
-            <h1 className="mt-2 font-display text-2xl font-bold tracking-[0.16em] text-[#F4F4F6] sm:text-4xl">
+            <p className="mt-2 font-display text-2xl font-bold tracking-[0.16em] text-[#F4F4F6] sm:text-4xl">
               {SITE_CONFIG.brandName}
-            </h1>
+            </p>
             <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.26em] text-[#8E92A4]">
               {SITE_CONFIG.tagline}
             </p>

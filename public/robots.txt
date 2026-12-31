@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akishore7513-ai.github.io/project1/sitemap.xml
