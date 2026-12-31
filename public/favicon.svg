@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="akGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3D982" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#9C7A1B" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#07080C" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="url(#akGold)" stroke-opacity="0.45" stroke-width="1.5" />
+  <path d="M12 46L23 18L30 46H25.2L23.4 38.6H18.4L16.5 46H12ZM19.4 34.4H22.5L21 27.6L19.4 34.4Z" fill="url(#akGold)" />
+  <path d="M35 18H39.8V31L49.5 18H55L44.6 31.2L55.5 46H49.6L41.4 34.4L39.8 36.4V46H35V18Z" fill="url(#akGold)" />
+  <circle cx="52" cy="12" r="2.5" fill="#38BDF8" />
+</svg>
