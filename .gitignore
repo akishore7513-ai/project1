@@ -6,3 +6,4 @@ dist-ssr/
 .env.*
 .DS_Store
 Thumbs.db
+public/images/hero-reference.webp

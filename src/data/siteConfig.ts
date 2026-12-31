@@ -34,12 +34,12 @@ export const SITE_CONFIG: SiteConfig = {
   tagline: 'CREATIVITY | DEVELOPMENT | TECHNOLOGY | AI',
   heroGreeting: "HELLO, I'M",
   heroRoles: [
-    'CREATIVE DESIGNER',
-    'ASPIRING FULL STACK DEVELOPER',
-    'AI ENTHUSIAST',
+    'AI DEVELOPER & DESIGNER',
+    'GRAPHIC DESIGNER',
+    'WEB CREATOR',
   ],
   heroDescription:
-    'I am a passionate BCA student exploring web development, graphic design, artificial intelligence and modern technologies. I enjoy transforming creative ideas into meaningful digital experiences.',
+    'AI Developer, Graphic Designer and Web Creator.',
   aboutHeading: 'BEHIND THE DIGITAL CREATION',
   aboutParagraphs: [
     'Hello! I am A. Kishore, pursuing Bachelor of Computer Applications at Lakshmi Bangaru Arts & Science College.',
@@ -82,8 +82,8 @@ export const SITE_CONFIG: SiteConfig = {
     'Cinematic Visual Editing',
     'Digital Product Design',
   ],
-  // Replace with './images/profile.webp' when your real portrait is added to public/images/
-  profileImageUrl: '',
+  // Integrated real portrait from public/images/profile.webp
+  profileImageUrl: './images/profile.webp',
   // Replace with './videos/showreel.mp4' when your showreel video is added to public/videos/
   showreelVideoUrl: '',
   showreelPosterUrl: '',
