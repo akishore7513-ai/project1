@@ -1,9 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Download, FileCheck2, Mail, MapPin, Printer } from 'lucide-react';
+import {
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Printer,
+} from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { SOCIAL_LINKS } from '../data/socialLinks';
-import { PROJECTS_DATA } from '../data/projectsData';
 
 interface ResumeProps {
   reducedMotion: boolean;
@@ -11,6 +18,23 @@ interface ResumeProps {
 
 export const Resume: React.FC<ResumeProps> = ({ reducedMotion }) => {
   const hasPdf = Boolean(SITE_CONFIG.resumePdfUrl);
+  const technicalSkills = [
+    'Python – Beginner',
+    'C++ – Academic Knowledge',
+    'HTML & CSS – Beginner',
+    'JavaScript – Beginner',
+    'FastAPI – Basic Exposure',
+    'AI API Integration – Basic Exposure',
+    'Git & GitHub – Basic Knowledge',
+    'Visual Studio Code – Development Tool',
+  ];
+  const interests = [
+    'Artificial Intelligence',
+    'Machine Learning',
+    'Python Development',
+    'AI Application Development',
+    'Software Engineering',
+  ];
 
   const handlePrint = () => {
     window.print();
@@ -30,10 +54,10 @@ export const Resume: React.FC<ResumeProps> = ({ reducedMotion }) => {
               id="resume-heading"
               className="mt-4 font-display text-3xl font-bold leading-tight text-[#F4F4F6] sm:text-5xl"
             >
-              PROFESSIONAL <span className="text-gold-gradient">PROFILE</span>
+              PROFESSIONAL <span className="text-gold-gradient">RESUME</span>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#8E92A4]">
-              A clean, print-ready summary containing genuine academic and project details. Upload your real PDF to <code className="rounded bg-white/8 px-1.5 py-0.5 font-mono text-xs text-[#F3D982]">public/resume/</code> to enable direct PDF download.
+              A responsive, print-ready summary of academic background, technical skills and project experience.
             </p>
           </div>
 
@@ -44,7 +68,7 @@ export const Resume: React.FC<ResumeProps> = ({ reducedMotion }) => {
               className="btn-glass"
             >
               <Printer className="h-4 w-4" />
-              <span>Print / Save PDF</span>
+              <span>Print / Save as PDF</span>
             </button>
 
             {hasPdf ? (
@@ -56,17 +80,7 @@ export const Resume: React.FC<ResumeProps> = ({ reducedMotion }) => {
                 <Download className="h-4 w-4" />
                 <span>Download PDF</span>
               </a>
-            ) : (
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="btn-gold"
-                title="Opens print dialog so you can save this resume as PDF until a custom PDF is uploaded"
-              >
-                <Download className="h-4 w-4" />
-                <span>Export as PDF</span>
-              </button>
-            )}
+            ) : null}
           </div>
         </div>
 
@@ -89,60 +103,100 @@ export const Resume: React.FC<ResumeProps> = ({ reducedMotion }) => {
                 {SITE_CONFIG.ownerName}
               </h3>
               <p className="print-muted-text mt-2 text-sm text-[#C2C6D4]">
-                Aspiring Full Stack Developer · Graphic Designer · AI Enthusiast
+                BCA Student | Aspiring AI Developer
               </p>
             </div>
 
-            <div className="print-muted-text space-y-2 text-sm text-[#A8ACBC]">
+            <address className="print-muted-text not-italic space-y-2 text-sm text-[#A8ACBC]">
               <p className="flex items-center gap-2 md:justify-end">
-                <Mail className="h-4 w-4 text-[#D4AF37]" />
-                <span>{SOCIAL_LINKS.email}</span>
+                <MapPin className="h-4 w-4 shrink-0 text-[#38BDF8]" />
+                <span>Chennai, Tamil Nadu, India</span>
               </p>
               <p className="flex items-center gap-2 md:justify-end">
-                <MapPin className="h-4 w-4 text-[#38BDF8]" />
-                <span>{SITE_CONFIG.locationLabel}</span>
+                <Phone className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+                <a className="hover:text-[#F4F4F6]" href="tel:+918148060421">
+                  {SOCIAL_LINKS.phoneDisplay}
+                </a>
               </p>
-              <p className="print-hide flex items-center gap-2 md:justify-end">
-                <FileCheck2 className="h-4 w-4 text-[#D4AF37]" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em]">
-                  {hasPdf ? 'PDF Attached' : 'Live Preview — Replaceable PDF'}
-                </span>
+              <p className="flex items-center gap-2 md:justify-end">
+                <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+                <a className="hover:text-[#F4F4F6]" href={`mailto:${SOCIAL_LINKS.email}`}>
+                  {SOCIAL_LINKS.email}
+                </a>
               </p>
-            </div>
+              <p className="flex items-center gap-2 md:justify-end">
+                <Github className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+                <a
+                  className="hover:text-[#F4F4F6]"
+                  href={SOCIAL_LINKS.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </p>
+              <p className="flex items-center gap-2 md:justify-end">
+                <Linkedin className="h-4 w-4 shrink-0 text-[#38BDF8]" />
+                <a
+                  className="hover:text-[#F4F4F6]"
+                  href={SOCIAL_LINKS.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>
+              </p>
+            </address>
           </div>
 
           <div className="mt-8 grid gap-8 md:grid-cols-12">
             <div className="space-y-7 md:col-span-7">
               <div>
                 <h4 className="print-accent-text font-mono text-xs uppercase tracking-[0.24em] text-[#D4AF37]">
-                  Career Objective
+                  Professional Summary
                 </h4>
                 <p className="print-muted-text mt-3 text-sm leading-relaxed text-[#C2C6D4]">
-                  {SITE_CONFIG.careerObjective}
+                  Motivated BCA student aspiring to build a career in Artificial Intelligence and software development. Possesses beginner-level knowledge of Python, C++, HTML, CSS and JavaScript, with basic exposure to FastAPI and AI API integration. Interested in developing practical AI applications and improving technical skills through real-world projects. Seeking an AI Developer Internship to gain industry experience and grow as a developer.
                 </p>
               </div>
 
               <div>
                 <h4 className="print-accent-text font-mono text-xs uppercase tracking-[0.24em] text-[#D4AF37]">
-                  Personal Projects &amp; Creative Work
+                  Projects
                 </h4>
                 <div className="mt-4 space-y-4">
-                  {PROJECTS_DATA.map((proj) => (
-                    <div key={proj.id} className="border-l-2 border-[#D4AF37]/35 pl-4">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <p className="print-dark-text font-semibold text-[#F4F4F6]">
-                          {proj.fullTitle}
-                        </p>
-                        <span className="print-muted-text font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E92A4]">
-                          {proj.status}
-                        </span>
-                      </div>
-                      <p className="print-muted-text mt-1 text-xs leading-relaxed text-[#A8ACBC]">
-                        {proj.description}
-                      </p>
-                    </div>
-                  ))}
+                  <div className="border-l-2 border-[#D4AF37]/35 pl-4">
+                    <p className="print-dark-text font-semibold text-[#F4F4F6]">
+                      1. JARVIS – AI Personal Assistant
+                    </p>
+                    <ul className="print-muted-text mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[#A8ACBC]">
+                      <li>Developing a personal AI assistant using Python.</li>
+                      <li>Working with FastAPI for backend development.</li>
+                      <li>Exploring AI model and API integration.</li>
+                      <li>Developing a web-based user interface.</li>
+                    </ul>
+                  </div>
+                  <div className="border-l-2 border-[#38BDF8]/35 pl-4">
+                    <p className="print-dark-text font-semibold text-[#F4F4F6]">
+                      2. AK DESIGN STUDIO – Portfolio Website
+                    </p>
+                    <ul className="print-muted-text mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[#A8ACBC]">
+                      <li>Developing a professional portfolio website.</li>
+                      <li>Exploring responsive web design.</li>
+                      <li>Working with modern web development tools.</li>
+                      <li>Exploring AI-assisted creative design.</li>
+                    </ul>
+                  </div>
                 </div>
+              </div>
+
+              <div>
+                <h4 className="print-accent-text font-mono text-xs uppercase tracking-[0.24em] text-[#D4AF37]">
+                  Career Objective
+                </h4>
+                <p className="print-muted-text mt-3 text-sm leading-relaxed text-[#C2C6D4]">
+                  To obtain an AI Developer Internship where I can apply my foundational programming knowledge, gain practical development experience, and contribute to AI-based software projects.
+                </p>
               </div>
             </div>
 
@@ -155,39 +209,47 @@ export const Resume: React.FC<ResumeProps> = ({ reducedMotion }) => {
                   {SITE_CONFIG.education.degree}
                 </p>
                 <p className="print-muted-text mt-1 text-sm text-[#C2C6D4]">
-                  {SITE_CONFIG.education.institution}
+                  Lakshmi Bangaru Arts and Science College
                 </p>
-                <p className="print-muted-text mt-1 font-mono text-[11px] text-[#8E92A4]">
-                  {SITE_CONFIG.education.status}
+                <p className="print-muted-text mt-1 text-sm text-[#C2C6D4]">
+                  University of Madras
+                </p>
+                <p className="print-muted-text mt-1 text-xs text-[#8E92A4]">
+                  Currently pursuing – Second Year
+                </p>
+                <p className="print-muted-text mt-1 text-xs text-[#8E92A4]">
+                  Expected Graduation: 2028
                 </p>
               </div>
 
               <div>
                 <h4 className="print-accent-text font-mono text-xs uppercase tracking-[0.24em] text-[#D4AF37]">
-                  Technical &amp; Creative Skills
+                  Technical Skills
                 </h4>
                 <ul className="print-muted-text mt-3 space-y-2 text-sm text-[#C2C6D4]">
-                  <li>
-                    <strong className="print-dark-text text-[#F4F4F6]">Programming:</strong> Python, JavaScript, HTML5, CSS3
-                  </li>
-                  <li>
-                    <strong className="print-dark-text text-[#F4F4F6]">Web:</strong> Frontend Development, Responsive Design, Backend &amp; Full Stack (Learning)
-                  </li>
-                  <li>
-                    <strong className="print-dark-text text-[#F4F4F6]">Tools:</strong> VS Code, Eclipse IDE, Git, GitHub
-                  </li>
-                  <li>
-                    <strong className="print-dark-text text-[#F4F4F6]">Creative:</strong> Graphic Design, Gaming Posters, Photo &amp; Video Editing, AI Content
-                  </li>
+                  {technicalSkills.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
                 </ul>
               </div>
 
               <div>
                 <h4 className="print-accent-text font-mono text-xs uppercase tracking-[0.24em] text-[#D4AF37]">
-                  Achievements &amp; Certifications
+                  Areas of Interest
                 </h4>
-                <p className="print-muted-text mt-3 text-xs leading-relaxed text-[#8E92A4]">
-                  Placeholder — Add verified certificates, awards, or workshop achievements when available.
+                <ul className="print-muted-text mt-3 space-y-1 text-sm text-[#C2C6D4]">
+                  {interests.map((interest) => (
+                    <li key={interest}>{interest}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="print-accent-text font-mono text-xs uppercase tracking-[0.24em] text-[#D4AF37]">
+                  Languages
+                </h4>
+                <p className="print-muted-text mt-3 text-sm text-[#C2C6D4]">
+                  Tamil · English
                 </p>
               </div>
             </div>
