@@ -33,6 +33,8 @@ jobs:
       - name: Type check and build static bundle
         env:
           VITE_BASE_PATH: './'
+          VITE_FORMSPREE_ENDPOINT: ${{ vars.VITE_FORMSPREE_ENDPOINT }}
+          VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER }}
         run: npm run build
 
       - name: Upload GitHub Pages artifact
