@@ -89,9 +89,8 @@ export const SITE_CONFIG: SiteConfig = {
   showreelPosterUrl: '',
   // Replace with './resume/A_Kishore_Resume.pdf' after placing your real PDF in public/resume/
   resumePdfUrl: '',
-  // Replace with your real Formspree endpoint (e.g. 'https://formspree.io/f/yourFormId')
   // Never store private API keys in frontend source code.
-  formEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim() ?? '',
+  formEndpoint: 'https://formspree.io/f/xbgybboy',
   locationLabel: 'Tamil Nadu, India',
   availabilityLabel: 'Open to Internships, Collaborations & Freelance Design',
 };
