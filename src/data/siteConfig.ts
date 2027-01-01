@@ -91,7 +91,7 @@ export const SITE_CONFIG: SiteConfig = {
   resumePdfUrl: '',
   // Replace with your real Formspree endpoint (e.g. 'https://formspree.io/f/yourFormId')
   // Never store private API keys in frontend source code.
-  formEndpoint: '',
+  formEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim() ?? '',
   locationLabel: 'Tamil Nadu, India',
   availabilityLabel: 'Open to Internships, Collaborations & Freelance Design',
 };
